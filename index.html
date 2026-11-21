@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    var GA_ID = 'G-SGCVE2HE3F';
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('no_ga') === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="booth.pm"]:not([href*="/search"])') : null;
+      if (!a) return;
+      gtag('event', 'booth_click', { link_url: a.href, link_id: a.id || '', link_text: (a.textContent || '').trim().slice(0, 40) });
+    });
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="漫画のコマ割りテンプレートを無料で作成。B5・A5・A4などの原稿サイズと基本枠を決めて、段ごとのコマ数を入れるだけで、枠線を引いたコマ割り画像(PNG・600dpi対応)を作ります。4コマ漫画のテンプレートにも対応、塗り足し・仕上がり線のガイドつき。登録不要、ブラウザだけで使えます。">
+<link rel="canonical" href="https://uuhai0625.github.io/koma-wari-template/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="漫画コマ割りテンプレートメーカー|原稿サイズ・基本枠・4コマのコマ割りをPNGで作成(無料)">
+<meta property="og:description" content="漫画のコマ割りテンプレートを無料で作成。B5・A5・A4などの原稿サイズと基本枠を決めて、段ごとのコマ数を入れるだけで、枠線を引いたコマ割り画像(PNG・600dpi対応)を作ります。4コマ漫画のテンプレートにも対応、塗り足し・仕上がり線のガイドつき。登録不要、ブラウザだけで使えます。">
+<meta property="og:url" content="https://uuhai0625.github.io/koma-wari-template/">
+<meta property="og:image" content="https://uuhai0625.github.io/koma-wari-template/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>漫画コマ割りテンプレートメーカー|原稿サイズ・基本枠・4コマのコマ割りをPNGで作成(無料)</title>
+<style>
+  :root {
+    --bg: #f4f3f7;
+    --panel: #ffffff;
+    --border: #dcdbe4;
+    --field-border: #5a5868;
+    --text: #24232c;
+    --muted: #55536a;
+    --accent: #4b47a8;
+    --accent-dark: #322f78;
+    --soft: #eeedfa;
+    --ng: #b3261e;
+    --locked: #cbc9d8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header { background: var(--accent-dark); color: #fff; padding: 24px 20px 18px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+  header p { margin: 0; font-size: .9rem; }
+  main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 50px; }
+  main > * { min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "page pv" "koma pv" "out pv"; column-gap: 18px; align-items: start; }
+  .layout > * { min-width: 0; }
+  #page-card { grid-area: page; } #koma-card { grid-area: koma; } #out-card { grid-area: out; }
+  #pv-card { grid-area: pv; position: sticky; top: 12px; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .desc { color: var(--muted); font-size: .86rem; margin: 0 0 12px; }
+  .fine { color: var(--muted); font-size: .84rem; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: #fff1cc; color: #7a5600; font-weight: bold; }
+  .hidden { display: none !important; }
+  label.field, div.field { display: block; margin-bottom: 12px; }
+  .lbl { font-size: .88rem; font-weight: bold; display: block; }
+  .hint { font-size: .8rem; color: var(--muted); font-weight: normal; display: block; margin-top: 2px; }
+  select, input[type=text], input[type=number] { margin-top: 5px; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; color: var(--text); width: 100%; padding: 8px 10px; }
+  .row2 { display: flex; gap: 12px; }
+  .row2 > * { flex: 1; min-width: 0; }
+  .seg { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+  .seg label { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--field-border); border-radius: 8px; cursor: pointer; font-size: .9rem; }
+  .seg input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .seg label:has(input:checked) { border-color: var(--accent); background: var(--soft); font-weight: bold; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .presets .btn { flex: 0 0 auto; padding: 6px 12px; font-size: .85rem; }
+  .jump { display: none; margin-top: 10px; font-size: .9rem; min-height: 44px; align-items: center; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { min-height: 44px; min-width: 44px; padding: 9px 16px; border-radius: 8px; font-size: .9rem; cursor: pointer; border: 1px solid var(--field-border); background: #fff; color: var(--text); font-family: inherit; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .btn-row .btn { flex: 1; }
+  .chk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .status { font-size: .86rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .status.err { color: var(--ng); font-weight: bold; }
+  .note { font-size: .86rem; margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--soft); }
+  .note:empty { display: none; }
+  .note { white-space: pre-line; }
+  .presets .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); font-weight: bold; }
+  .note.warn { background: #fff4e0; }
+  .pv { border: 1px solid var(--border); border-radius: 8px; background: #e6e5ee; padding: 12px; display: flex; justify-content: center; }
+  .pv canvas { max-width: 100%; max-height: min(560px, 64vh); width: auto; height: auto; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: repeating-conic-gradient(#f2f2f2 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+  .spec { font-size: .9rem; margin: 10px 0 0; padding: 0; list-style: none; }
+  .spec li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding: 4px 0; }
+  .spec b { font-variant-numeric: tabular-nums; text-align: right; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--c); vertical-align: middle; margin-right: 5px; }
+  .legend span.dash::before { border-top-style: dashed; }
+  .legend span.fill::before { height: 12px; border: 1px solid #1f7fb8; background: var(--c); }
+  .guide { font-size: .9rem; }
+  .guide h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .guide ul { padding-left: 1.3em; margin: 6px 0; }
+  .guide li { margin: 4px 0; }
+  .locked-panel { border: 1px dashed var(--locked); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #f9f9fc; }
+  .locked-panel .lead { color: var(--text); font-weight: bold; }
+  .locked-panel .feat-list { text-align: left; max-width: 620px; margin: 10px auto; font-size: .88rem; padding-left: 1.2em; }
+  .buy-btn { display: inline-block; margin-top: 8px; background: var(--accent-dark); color: #fff; font-weight: bold; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-size: .9rem; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; font-size: .84rem; color: var(--muted); }
+  footer p { margin: 10px 0; }
+  footer a { color: var(--muted); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "page" "koma" "out" "pv"; }
+    #pv-card { position: static; }
+    .jump { display: inline-flex; }
+  }
+  @media (max-width: 600px) {
+    .row2 { flex-direction: column; gap: 0; }
+    section.card { padding: 16px 12px; }
+  }
+</style>
+<!--ANSHIN_CSS_START--><style>:root{--anshin-w:1088px;--anshin-pad:16px}.anshin-strip,.anshin{box-sizing:border-box;width:min(var(--anshin-w),calc(100% - 2 * var(--anshin-pad)));margin-left:auto;margin-right:auto}.anshin-strip{list-style:none;margin-top:10px;margin-bottom:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.8rem;line-height:1.5}.anshin-strip li{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:999px;background:rgba(20,120,90,.07)}.anshin-strip li.anshin-more{border:0;background:none;padding:3px 2px}.anshin-strip a,.anshin a{color:inherit}.anshin{margin-top:18px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(20,120,90,.45);border-radius:10px;background:rgba(20,120,90,.05);font-size:.86rem;line-height:1.7}.anshin h2{font-size:1rem;margin:0 0 6px}.anshin p{margin:0 0 6px}.anshin ul{margin:0;padding-left:1.2em}.anshin li{margin:3px 0}.anshin details{margin-top:6px}.anshin summary{cursor:pointer;font-weight:bold}.anshin .anshin-meta{margin:8px 0 0;font-size:.8rem;opacity:.85}@media print{.anshin,.anshin-strip{display:none!important}}</style><!--ANSHIN_CSS_END-->
+<!--UPSELL_CSS_START--><style>.upsell-top{box-sizing:border-box;width:min(var(--anshin-w,880px),calc(100% - 2 * var(--anshin-pad,16px)));margin:12px auto 0;font-size:.85rem;line-height:1.6}.upsell-top a{color:inherit}.upsell-assure{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8rem;line-height:1.5}.upsell-assure li{padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:12px;background:rgba(20,120,90,.06)}.upsell-terms{margin:8px 0 0;font-size:.78rem;line-height:1.6;opacity:.85}.upsell-toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:14px 56px 14px 16px;border-radius:12px;background:#fff;color:#222;border:1px solid #c9c2d6;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.88rem;line-height:1.6}.upsell-toast p{margin:0 0 6px;font-weight:bold}.upsell-toast ul{margin:0 0 10px;padding-left:1.2em}.upsell-toast li{margin:2px 0}.upsell-toast .upsell-note{display:block;margin-top:6px;font-size:.75rem;color:#555}.upsell-toast .upsell-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#c9283e;color:#fff;font-weight:bold;text-decoration:none}.upsell-toast.upsell-calm .upsell-go{background:#3f4a63}.upsell-toast .upsell-go:focus-visible,.upsell-toast .upsell-x:focus-visible{outline:3px solid #2560c4;outline-offset:2px}.upsell-toast .upsell-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#555;font-size:1.3rem;line-height:1;cursor:pointer}.upsell-inline{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}@media print{.upsell-top,.upsell-assure,.upsell-terms,.upsell-toast,.upsell-inline{display:none!important}}</style><!--UPSELL_CSS_END-->
+<!--JSONLD_START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"漫画コマ割りテンプレートメーカー","url":"https://uuhai0625.github.io/koma-wari-template/","description":"漫画のコマ割りテンプレートを無料で作成。B5・A5・A4などの原稿サイズと基本枠を決めて、段ごとのコマ数を入れるだけで、枠線を引いたコマ割り画像(PNG・600dpi対応)を作ります。4コマ漫画のテンプレートにも対応、塗り足し・仕上がり線のガイドつき。登録不要、ブラウザだけで使えます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script><!--JSONLD_END-->
+</head>
+<body>
+
+<header>
+  <h1>漫画コマ割りテンプレートメーカー</h1>
+  <p>原稿の大きさと基本枠を決めて、段ごとのコマ数を入れると、枠線を引いたコマ割りのテンプレート画像(PNG)を作ります。4コマにも対応。お絵かきアプリで開いて、そのまま下描きを始められます。登録不要・ブラウザだけで使えます</p>
+</header>
+<!--ANSHIN_STRIP_START-->
+<ul class="anshin-strip" aria-label="データの扱い">
+  <li><span aria-hidden="true">✓</span> 入力内容はこの端末の中だけで処理</li>
+  <li><span aria-hidden="true">✓</span> 登録・ログイン不要</li>
+  <li><span aria-hidden="true">✓</span> 仕組みを公開中</li>
+  <li class="anshin-more"><a href="#anshin">データの扱いをくわしく</a></li>
+</ul>
+<!--ANSHIN_STRIP_END-->
+<!--UPSELL_TOP_START--><p class="upsell-top no-print" id="upsellTop">このページは無料のまま使えます。機能を増やしたい方は <a href="#pro-section">買い切り版(¥100・1回払い)<span aria-hidden="true"> ↓</span></a></p><!--UPSELL_TOP_END-->
+
+<main>
+<div class="layout">
+
+  <section class="card" id="page-card">
+    <h2>① 原稿の大きさ</h2>
+    <label class="field"><span class="lbl">仕上がりサイズ(本の1ページの大きさ)</span>
+      <select id="inSize"></select>
+    </label>
+    <div class="row2 hidden" id="customSize">
+      <label class="field"><span class="lbl">幅(mm)</span><input type="number" id="inW" min="60" max="420" step="0.1" value="148" inputmode="decimal"></label>
+      <label class="field"><span class="lbl">高さ(mm)</span><input type="number" id="inH" min="60" max="420" step="0.1" value="210" inputmode="decimal"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span class="lbl">基本枠の幅(mm)</span><input type="number" id="inFW" min="30" max="420" step="1" value="150" inputmode="decimal"></label>
+      <label class="field"><span class="lbl">基本枠の高さ(mm)</span><input type="number" id="inFH" min="30" max="420" step="1" value="220" inputmode="decimal"></label>
+    </div>
+    <p class="fine">基本枠は、コマを並べる範囲です(ページの真ん中に置きます)。サイズを選ぶと、同人誌でよく使われる目安の大きさが入ります。</p>
+    <div class="row2">
+      <label class="field"><span class="lbl">塗り足し</span>
+        <select id="inBleed"><option value="3" selected>3mm(多くの印刷所)</option><option value="5">5mm</option><option value="0">なし(Web掲載用)</option></select>
+      </label>
+      <div class="field"><span class="lbl">綴じ方向(コマを読む順)</span>
+        <div class="seg" role="radiogroup" aria-label="綴じ方向">
+          <label><input type="radio" name="bind" value="right" checked> 右綴じ</label>
+          <label><input type="radio" name="bind" value="left"> 左綴じ</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="koma-card">
+    <h2>② コマ割り</h2>
+    <div class="field"><span class="lbl">形</span>
+      <div class="seg" role="radiogroup" aria-label="コマ割りの形">
+        <label><input type="radio" name="kind" value="koma" checked> ふつうのコマ割り</label>
+        <label><input type="radio" name="kind" value="yonkoma"> 4コマ</label>
+      </div>
+    </div>
+    <div id="komaFields">
+      <label class="field"><span class="lbl">段ごとのコマ数(上の段から「/」で区切る)</span>
+        <input type="text" id="inRows" value="2/1/2" maxlength="60" autocomplete="off" aria-describedby="komaNote">
+        <span class="hint">例: 「2/1/2」=上の段2コマ・中の段1コマ・下の段2コマ。8段・1段6コマまで</span>
+      </label>
+      <div class="presets" role="group" aria-label="よく使うコマ割り">
+        <button type="button" class="btn" data-rows="1">1コマ</button>
+        <button type="button" class="btn" data-rows="1/1">2段(1/1)</button>
+        <button type="button" class="btn" data-rows="1/1/1">3段(1/1/1)</button>
+        <button type="button" class="btn" data-rows="2/1/2">5コマ(2/1/2)</button>
+        <button type="button" class="btn" data-rows="2/2/2">6コマ(2/2/2)</button>
+        <button type="button" class="btn" data-rows="1/2/1/2">4段6コマ(1/2/1/2)</button>
+      </div>
+      <p class="fine" id="freeLimit">無料版は、コマの幅と段の高さが均等割りのみです(「1:2」のような比率の指定は買い切り版の機能です)。</p>
+      
+      <div class="row2">
+        <label class="field"><span class="lbl">左右のすき間(mm)</span><input type="number" id="inGX" min="0" max="20" step="0.5" value="2" inputmode="decimal"><span class="hint">同じ段のコマとコマの間。2〜3mmが目安</span></label>
+        <label class="field"><span class="lbl">上下のすき間(mm)</span><input type="number" id="inGY" min="0" max="30" step="0.5" value="6" inputmode="decimal"><span class="hint">段と段の間。5〜7mmが目安</span></label>
+      </div>
+    </div>
+    <div id="yonFields" class="hidden">
+      <div class="row2">
+        <label class="field"><span class="lbl">1ページに並べる本数</span>
+          <select id="inStrips"><option value="1">1本</option><option value="2" selected>2本</option></select>
+        </label>
+        <label class="field"><span class="lbl">タイトル欄の高さ(mm・0でなし)</span><input type="number" id="inTitle" min="0" max="60" step="1" value="12" inputmode="numeric"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span class="lbl">コマのすき間(mm)</span><input type="number" id="inYGap" min="0" max="20" step="0.5" value="3" inputmode="decimal"></label>
+        <label class="field"><span class="lbl">2本の間(mm)</span><input type="number" id="inSGap" min="0" max="40" step="1" value="10" inputmode="numeric"></label>
+      </div>
+      <p class="fine">2本のときは、右綴じなら右の列が1本目、左綴じなら左の列が1本目です。</p>
+    </div>
+    <a class="jump" href="#pv-card">見本と保存へ ↓</a>
+  </section>
+
+  <section class="card" id="out-card">
+    <h2>③ 線と書き出し</h2>
+    <div class="row2">
+      <label class="field"><span class="lbl">枠線の太さ</span>
+        <select id="inLine"><option value="0.5">0.5mm(細め)</option><option value="0.8" selected>0.8mm(よく使われる太さ)</option><option value="1.0">1.0mm</option><option value="1.2">1.2mm(太め)</option></select>
+      </label>
+      <label class="field"><span class="lbl">枠線の色</span>
+        <select id="inColor"><option value="black" selected>黒(そのまま枠線として使う)</option><option value="blue">水色(下描き・ネーム用)</option></select>
+      </label>
+    </div>
+    <label class="field"><span class="lbl">解像度</span>
+      <select id="inDpi">
+        <option value="600" selected>600dpi(モノクロ漫画のふつう)</option>
+        <option value="350">350dpi(カラー)</option>
+        <option value="300">300dpi</option>
+        <option value="150">150dpi(ネーム・Web用の下描き)</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="inGuide" checked> 仕上がり線・基本枠・塗り足しのガイドを水色で入れる</label>
+    <label class="chk"><input type="checkbox" id="inNum"> コマの番号(読む順)を水色で入れる</label>
+    <label class="chk"><input type="checkbox" id="inClear"> 背景を透明にする(レイヤーとして重ねる用)</label>
+  </section>
+
+  <section class="card" id="pv-card">
+    <h2>④ 見本を確かめて保存</h2>
+    <div class="pv"><canvas id="cv" width="400" height="560" role="img" aria-label="コマ割りテンプレートの見本"></canvas></div>
+    <div class="legend" aria-hidden="true">
+      <span style="--c:#1f7fb8">仕上がり線</span><span class="dash" style="--c:#1f7fb8">基本枠</span><span class="fill" style="--c:rgba(63,169,224,.16)">塗り足し(切り落とす)</span><span style="--c:#222">コマの枠線(黒か水色)</span>
+    </div>
+    <p class="note" id="komaNote" aria-live="polite"></p>
+    <ul class="spec" id="spec"></ul>
+    <div class="status" id="outSt" role="status"></div>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="saveBtn">コマ割り画像を保存(PNG)</button>
+    </div>
+    <p class="fine">保存した画像をCLIP STUDIO PAINTなどのお絵かきアプリで開くと、枠線を引いた原稿から描き始められます。画像には解像度(dpi)の情報も入っているので、多くのアプリでは実寸で開けます(大きさが違って開いたときは、保存したときのdpiに設定し直してください)。</p>
+    <p class="fine">原稿の大きさや塗り足しは、入稿する印刷所の案内・公式テンプレートで必ず確かめてください。基本枠の大きさは決まりではなく目安です。グレー(トーン)の原稿は600dpiを指定する印刷所が多いので、入稿先の案内に合わせてください。</p>
+    <p class="fine"><strong>水色のガイドやコマの番号も、デジタル入稿ではそのまま印刷されます。</strong>入稿する原稿では、③のチェックを外して保存し直すか、お絵かきアプリの色域選択などで消してください。</p>
+    <p class="fine" id="creditNote"></p>
+  </section>
+
+</div>
+
+  
+
+  <section class="card" id="pro-section">
+    <h2>比率で割るコマ・ミニネーム用紙 <span class="badge">買い切り版 ¥100(税込)</span></h2>
+    <div class="locked-panel">
+      <p class="lead">コマ割りを、思いどおりの比率で。</p>
+      <p>このページの機能は無料でそのまま使えます。買い切り版(ダウンロード購入)では、次の機能が増えます:</p>
+      <ul class="feat-list">
+        <li><strong>コマの幅・段の高さを比率で指定</strong>: 「1:2」で大ゴマと小ゴマ、段の高さも「1:2:1」のように変えられます(無料版は均等割りのみ)</li>
+        <li><strong>ミニネーム用紙</strong>: 今のコマ割りを小さくしたページを、A4・B5の1枚に2〜8ページ並べて保存(ページ番号の欄つき)</li>
+        <li><strong>ツール名が入りません</strong>(無料版は画像の下の塗り足し、または余白に小さく入ります)</li>
+        <li><strong>パソコンで使うHTMLファイルです</strong>(スマホでの動作は保証していません)。ダブルクリックで開くだけ、ネットにつながっていなくても使えます</li>
+      </ul>
+<!--UPSELL_ASSURE_START--><ul class="upsell-assure" aria-label="買い切り版について"><li>¥100(税込)の1回払い・月額なし</li><li>パソコン向けのHTMLファイル(スマホでは開けない機種あり)</li><li>ネットにつながっていなくても動く</li><li>BOOTHで購入(クレジットカード・楽天ペイは手数料なし、コンビニ・銀行払いは別途手数料)</li></ul><!--UPSELL_ASSURE_END-->
+      <a class="buy-btn" href="https://uuhai0625.booth.pm/items/9192827" id="buyLink" target="_blank" rel="noopener">パソコン用の買い切り版を見る(BOOTH・新しいタブ)</a><!--UPSELL_TERMS_START--><p class="upsell-terms">販売者の情報・返品などの販売条件は、BOOTHの商品ページでご確認ください。BOOTHでの購入にはpixivのアカウントが必要です。</p><!--UPSELL_TERMS_END-->
+    </div>
+  </section>
+
+  <section class="card guide" id="guide">
+    <h2>コマ割りテンプレートの使い方</h2>
+    <h3>仕上がり線・基本枠・塗り足し</h3>
+    <ul>
+      <li><strong>仕上がり線</strong>: 本になったときのページの端。ここで紙が切られます。</li>
+      <li><strong>基本枠</strong>: コマを並べる範囲。セリフや大事な絵はこの内側に入れます。仕上がり線を越えて、塗り足しまで絵をのばすコマを「裁ち切り」といいます。</li>
+      <li><strong>塗り足し</strong>: 仕上がり線の外側。裁ち切りのコマは、絵をここまでのばします(多くの印刷所は3mm)。</li>
+    </ul>
+    <h3>すき間の目安</h3>
+    <ul>
+      <li>同じ段のコマとコマの間(左右)は2〜3mm、段と段の間(上下)は5〜7mmくらいがよく使われます。上下を広めにとると、読む順(段ごと)がわかりやすくなります。</li>
+      <li>右綴じ(日本の漫画)は、右上のコマから左へ、上の段から下の段へ読みます。「コマの番号を入れる」で読む順を確かめられます。</li>
+    </ul>
+    <h3>よくある質問</h3>
+    <ul>
+      <li><strong>ピクセル数はどう決まる?</strong> 原稿の大きさ(mm)÷25.4×解像度(dpi)です。B5(塗り足し3mm込みで188×263mm)・600dpiなら、約4,440×6,210ピクセルになります。</li>
+      <li><strong>スマホで保存できない?</strong> iPhone・iPadのブラウザは、約1,670万ピクセルより大きな画像を作れません。B5・600dpiはこれを超えるので、350dpi以下にするか、パソコンで作ってください。</li>
+      <li><strong>4コマのタイトル欄は?</strong> 各列のいちばん上の枠がタイトル欄です。いらないときは高さを0にしてください。</li>
+      <li><strong>入れた内容は送られる?</strong> 送られません。すべてこのブラウザの中で処理します。</li>
+    </ul>
+  </section>
+
+</main>
+
+<!--ANSHIN_START-->
+<section class="anshin" id="anshin" aria-labelledby="anshin-title">
+  <h2 id="anshin-title">データの扱いについて</h2>
+  <p>このページには、入力した内容を受け取る仕組みがありません。入力した文字や数字は、あなたのスマホやパソコンの中だけで処理されます。</p>
+  <ul>
+    <li>会員登録・ログイン・メールアドレスの入力はありません。</li>
+    <li>自分で確かめたい方へ: ページを開いたあと機内モードにしても、そのまま使えます。</li>
+  </ul>
+  <details>
+    <summary>もっとくわしく(保存・アクセス解析・公開について)</summary>
+    <ul>
+      <li>保存されるデータは、この端末のこのブラウザの中にだけ残ります(localStorage・sessionStorage)。共用のパソコンでは使い終わったら消してください。</li>
+      <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域(IPアドレスから推定)・Cookieの識別子・BOOTHへのリンクのクリック・どのボタンを押したか(回数や選んだ設定を含む)がGoogleに送られます。目的は利用状況の把握です。入力した文字や画像は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>。止めてもツールはそのまま使えます)</li>
+      <li>このツールの結果や作成物は目安です。入稿・契約・販売などの前には、印刷所や公式の情報でご確認ください。</li>
+      <li>処理の中身はすべて公開しています(詳しい方向け: <a href="https://github.com/uuhai0625/koma-wari-template" target="_blank" rel="noopener">GitHub</a>)。</li>
+    </ul>
+  </details>
+  <p class="anshin-meta">作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a>/この説明の更新日: 2026-10-13</p>
+</section>
+<!--ANSHIN_END-->
+
+<footer>
+  <p id="privacyNote">入力した内容はどこにも送信されません(すべてこのブラウザの中で処理します)。</p>
+  <p>CLIP STUDIO PAINTは株式会社セルシスの商標または登録商標です。このツールは非公式で、各社とは関係ありません。</p>
+  <p><a href="https://uuhai0625.booth.pm/" target="_blank" rel="noopener">他のツールも見る(BOOTHショップ)</a></p>
+  <p>不具合・ご要望は X <a href="https://x.com/uuhai0625" target="_blank" rel="noopener">@uuhai0625</a> まで。</p>
+  <p class="related-tools no-print">関連する無料ツール: <a href="https://uuhai0625.github.io/daiwari-maker/" target="_blank" rel="noopener">台割作成ツール</a> ・ <a href="https://uuhai0625.github.io/hyoushi-template/" target="_blank" rel="noopener">表紙テンプレートメーカー</a> ・ <a href="https://uuhai0625.github.io/nyuko-checker/" target="_blank" rel="noopener">入稿まえチェッカー</a> ・ <a href="https://uuhai0625.github.io/#free-tools">ツール一覧</a></p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITION = "free"; // "full" で買い切り完全版
+
+  function track(name, params) {
+    if (!window.dataLayer) return;
+    (function () { window.dataLayer.push(arguments); })("event", name, params || {});
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function setSt(id, msg, err) { var e = $(id); if (!e) return; e.textContent = msg; e.classList.toggle("err", !!err); }
+  function num(id, d) { var e = $(id); if (!e) return d; var v = parseFloat(e.value); return isFinite(v) ? v : d; }
+  function checked(id) { var e = $(id); return !!(e && e.checked); }
+  function radio(name) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function clamp(v, lo, hi, note, msg) { var c = Math.min(hi, Math.max(lo, v)); if (c !== v) note.push(msg); return c; }
+
+  var CREDIT = true, RATIO = false;
+  
+  var IN = 25.4;
+  // [名前, 幅, 高さ, 基本枠の幅, 基本枠の高さ, 4コマの本数]
+  var SIZES = [
+    ["B5(182×257mm)", 182, 257, 150, 220, 2],
+    ["A5(148×210mm)", 148, 210, 120, 180, 2],
+    ["A4(210×297mm)", 210, 297, 180, 270, 2],
+    ["B6(128×182mm)", 128, 182, 105, 150, 1],
+    ["文庫(105×148mm)", 105, 148, 85, 125, 1],
+    ["サイズを入力", 0, 0, 0, 0, 1]
+  ];
+  var BLUE = "#3fa9e0";
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var PX_CAP = IOS ? 16.7e6 : 120e6;
+
+  (function fillSizes() {
+    var sel = $("inSize");
+    SIZES.forEach(function (s, i) { var o = document.createElement("option"); o.value = i; o.textContent = s[0]; sel.appendChild(o); });
+    sel.value = 0;
+  })();
+
+  // 「2/1:2/3」→ [[1,1],[1,2],[1,1,1]]
+  function toHalf(s) { return String(s || "").replace(/[０-９．]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[：]/g, ":"); }
+  function parseRatio(t) { return t.split(":").map(function (v) { return parseFloat(v); }).filter(function (v) { return isFinite(v) && v > 0; }); }
+  function parseRows(s, fix) {
+    var tokens = toHalf(s).replace(/[／、,，\s]+/g, "/").split("/").filter(function (t) { return t !== ""; });
+    if (!tokens.length) { fix.push("段ごとのコマ数が空なので、1コマで作っています"); tokens = ["1"]; }
+    if (tokens.length > 8) { fix.push("段は8段までにしています"); tokens = tokens.slice(0, 8); }
+    var bad = false, over = false, ratioOff = false;
+    var rows = tokens.map(function (t) {
+      var w;
+      if (t.indexOf(":") >= 0) {
+        w = parseRatio(t);
+        if (!w.length) { bad = true; w = [1]; }
+        if (!RATIO) { ratioOff = true; w = w.map(function () { return 1; }); }
+      } else {
+        var n = /^\d{1,3}$/.test(t) ? parseInt(t, 10) : 0;
+        if (!(n >= 1)) { bad = true; n = 1; }
+        w = []; for (var i = 0; i < Math.min(n, 6); i++) w.push(1);
+        if (n > 6) over = true;
+      }
+      if (w.length > 6) { over = true; w = w.slice(0, 6); }
+      return w;
+    });
+    if (bad) fix.push("読めない書き方があったので、その段は1コマにしています(数字と「/」で書いてください)");
+    if (over) fix.push("1段は6コマまでにしています");
+    if (ratioOff) fix.push("無料版は均等割りのみなので、比率は使わずに同じ幅で割っています");
+    rows.bad = bad || over;
+    return rows;
+  }
+
+  function conf() {
+    var fix = [], s = SIZES[+$("inSize").value] || SIZES[0];
+    var w = s[1], h = s[2];
+    if (!w) { w = clamp(num("inW", 148), 60, 420, fix, "幅は60〜420mmにしています"); h = clamp(num("inH", 210), 60, 420, fix, "高さは60〜420mmにしています"); }
+    var C = { w: w, h: h, sizeName: s[1] ? s[0].replace(/\(.*$/, "") : (r2(w) + "×" + r2(h) + "mm"), fix: fix };
+    C.fw = clamp(num("inFW", w * 0.8), 30, w, fix, "基本枠の幅は30mm〜ページの幅にしています");
+    C.fh = clamp(num("inFH", h * 0.85), 30, h, fix, "基本枠の高さは30mm〜ページの高さにしています");
+    C.bleed = Math.max(0, +$("inBleed").value || 0);
+    C.bind = radio("bind") || "right";
+    C.kind = radio("kind") || "koma";
+    C.line = Math.max(0.1, num("inLine", 0.8));
+    C.color = $("inColor").value === "blue" ? BLUE : "#000000";
+    C.dpi = +$("inDpi").value || 600;
+    C.guide = checked("inGuide"); C.num = checked("inNum"); C.clear = checked("inClear");
+    if (C.kind === "koma") {
+      C.rows = parseRows($("inRows").value, fix); C.rowsBad = C.rows.bad;
+      var R = C.rows.length, maxC = Math.max.apply(null, C.rows.map(function (r) { return r.length; }));
+      C.gx = clamp(num("inGX", 2), 0, 20, fix, "左右のすき間は0〜20mmにしています");
+      C.gy = clamp(num("inGY", 6), 0, 30, fix, "上下のすき間は0〜30mmにしています");
+      if (maxC > 1 && C.fw - C.gx * (maxC - 1) < 8 * maxC) { C.gx = Math.max(0, (C.fw - 8 * maxC) / (maxC - 1)); fix.push("コマが細くなりすぎるので、左右のすき間を" + r2(C.gx) + "mmにしています"); }
+      if (R > 1 && C.fh - C.gy * (R - 1) < 8 * R) { C.gy = Math.max(0, (C.fh - 8 * R) / (R - 1)); fix.push("コマが低くなりすぎるので、上下のすき間を" + r2(C.gy) + "mmにしています"); }
+      C.rowW = null;
+      var rr = $("inRowRatio");
+      if (RATIO && rr && rr.value.trim()) {
+        var raw = toHalf(rr.value.trim()).replace(/[／\/、,，\s]+/g, ":").split(":").filter(function (v) { return v !== ""; });
+        var hw = raw.map(function (v) { return parseFloat(v); });
+        if (hw.some(function (v) { return !(isFinite(v) && v > 0); })) { C.rowBad = true; fix.push("段の高さの比率は、0より大きい数で書いてください。今は均等にしています"); }
+        else if (hw.length === R) C.rowW = hw;
+        else fix.push("段の高さの比率は、段の数(" + R + "段)と同じ数だけ「:」でつないでください。今は均等にしています");
+      }
+    } else {
+      C.strips = $("inStrips").value === "1" ? 1 : 2;
+      C.sg = clamp(num("inSGap", 10), 0, 40, fix, "2本の間は0〜40mmにしています");
+      C.yg = clamp(num("inYGap", 3), 0, 20, fix, "コマのすき間は0〜20mmにしています");
+      C.title = clamp(num("inTitle", 12), 0, Math.min(60, C.fh / 3), fix, "タイトル欄の高さは0〜" + r2(Math.min(60, C.fh / 3)) + "mmにしています");
+      if (C.strips === 2 && C.fw - C.sg < 30) { C.sg = Math.max(0, C.fw - 30); fix.push("列が細くなりすぎるので、2本の間を" + r2(C.sg) + "mmにしています"); }
+      var used = C.title + (C.title > 0 ? C.yg : 0) + C.yg * 3;
+      if (C.fh - used < 32) { C.yg = Math.max(0, (C.fh - C.title - 32) / (C.title > 0 ? 4 : 3)); fix.push("コマが低くなりすぎるので、コマのすき間を" + r2(C.yg) + "mmにしています"); }
+    }
+    return C;
+  }
+
+  // コマの位置(mm、仕上がり線の左上が0)。n=読む順の番号
+  function panels(C) {
+    var out = [], fx = (C.w - C.fw) / 2, fy = (C.h - C.fh) / 2, right = C.bind === "right";
+    if (C.kind === "koma") {
+      var R = C.rows.length, hw = C.rowW || C.rows.map(function () { return 1; }), hs = hw.reduce(function (a, b) { return a + b; }, 0);
+      var totalH = C.fh - C.gy * (R - 1), y = fy, n = 0;
+      C.rows.forEach(function (ws, r) {
+        var h = totalH * hw[r] / hs, ts = ws.reduce(function (a, b) { return a + b; }, 0), totalW = C.fw - C.gx * (ws.length - 1), x = fx, cells = [];
+        ws.forEach(function (wt) { var w = totalW * wt / ts; cells.push({ x: x, y: y, w: w, h: h }); x += w + C.gx; });
+        (right ? cells.slice().reverse() : cells).forEach(function (c) { c.n = ++n; });
+        out = out.concat(cells);
+        y += h + C.gy;
+      });
+    } else {
+      var S = C.strips, sw = (C.fw - C.sg * (S - 1)) / S;
+      var ph = (C.fh - C.title - (C.title > 0 ? C.yg : 0) - C.yg * 3) / 4;
+      for (var s = 0; s < S; s++) {
+        var col = right ? S - 1 - s : s, x0 = fx + col * (sw + C.sg), yy = fy;
+        if (C.title > 0) { out.push({ x: x0, y: yy, w: sw, h: C.title, title: true }); yy += C.title + C.yg; }
+        for (var i = 0; i < 4; i++) { out.push({ x: x0, y: yy, w: sw, h: ph, n: s * 4 + i + 1 }); yy += ph + C.yg; }
+      }
+    }
+    return out;
+  }
+
+  // 1ページを描く。ox,oy=仕上がり線の左上(px)、k=1mmあたりのpx
+  function drawPage(ctx, C, ox, oy, k, o) {
+    var lw = Math.max(1, C.line * k * (o.lineScale || 1)), gl = Math.max(1, 0.2 * k);
+    if (o.guide) {
+      ctx.save(); ctx.strokeStyle = BLUE; ctx.lineWidth = gl;
+      ctx.strokeRect(ox, oy, C.w * k, C.h * k);
+      ctx.setLineDash([gl * 6, gl * 4]);
+      ctx.strokeRect(ox + (C.w - C.fw) / 2 * k, oy + (C.h - C.fh) / 2 * k, C.fw * k, C.fh * k);
+      ctx.restore();
+    }
+    ctx.save(); ctx.strokeStyle = o.color || C.color; ctx.lineWidth = lw; ctx.lineJoin = "miter";
+    panels(C).forEach(function (p) {
+      ctx.strokeRect(ox + p.x * k, oy + p.y * k, p.w * k, p.h * k);
+    });
+    ctx.restore();
+    if (o.num) {
+      ctx.save(); ctx.fillStyle = BLUE; ctx.textBaseline = "top";
+      panels(C).forEach(function (p) {
+        var fs = Math.max(6, Math.min(p.w, p.h) * 0.16 * k, 3 * k * (o.lineScale || 1));
+        fs = Math.min(fs, 9 * k);
+        ctx.font = "bold " + fs + "px sans-serif";
+        var t = p.title ? "タイトル" : String(p.n), pad = lw + fs * 0.3;
+        if (C.bind === "right" && !p.title) { ctx.textAlign = "right"; ctx.fillText(t, ox + (p.x + p.w) * k - pad, oy + p.y * k + pad); }
+        else { ctx.textAlign = "left"; ctx.fillText(t, ox + p.x * k + pad, oy + p.y * k + pad); }
+      });
+      ctx.restore();
+    }
+  }
+
+  function render(C, dpi) {
+    var k = dpi / IN, b = C.bleed, W = (C.w + b * 2) * k, H = (C.h + b * 2) * k, cv = document.createElement("canvas");
+    cv.width = Math.round(W); cv.height = Math.round(H);
+    var ctx = cv.getContext("2d");
+    if (!ctx) return null;
+    if (!C.clear) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height); }
+    if (C.guide && b > 0) {
+      ctx.fillStyle = "rgba(63,169,224,.16)";
+      ctx.fillRect(0, 0, W, b * k); ctx.fillRect(0, H - b * k, W, b * k); ctx.fillRect(0, b * k, b * k, H - 2 * b * k); ctx.fillRect(W - b * k, b * k, b * k, H - 2 * b * k);
+    }
+    drawPage(ctx, C, b * k, b * k, k, { guide: C.guide, num: C.num });
+    if (CREDIT) {
+      // 塗り足しが3mm以上なら塗り足しの中、なければページ下の余白(3mm以上あるとき)に入れる
+      var mg = (C.h - C.fh) / 2, cy = 0, fsz = 0;
+      if (b >= 3) { cy = C.h + b * 1.5; fsz = Math.min(1.8, b * 0.55); }
+      else if (mg >= 3) { cy = b + C.h - mg / 2; fsz = Math.min(1.8, mg * 0.5); }
+      if (fsz) { ctx.save(); ctx.fillStyle = "rgba(63,120,170,.55)"; ctx.font = (fsz * k) + "px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("漫画コマ割りテンプレートメーカー", (b + 2) * k, cy * k); ctx.restore(); }
+    }
+    return cv;
+  }
+
+  // ===== 見本と数値 =====
+  var cv = $("cv"), timer = null;
+  function px(mm, dpi) { return Math.round(mm / IN * dpi); }
+  function countPanels(C) { return panels(C).filter(function (p) { return !p.title; }).length; }
+  function specRows(C) {
+    var W = C.w + C.bleed * 2, H = C.h + C.bleed * 2;
+    return [
+      ["原稿(塗り足し込み)", r2(W) + " × " + r2(H) + " mm"],
+      ["ピクセル数(" + C.dpi + "dpi)", px(W, C.dpi).toLocaleString() + " × " + px(H, C.dpi).toLocaleString() + " px"],
+      ["仕上がり", r2(C.w) + " × " + r2(C.h) + " mm"],
+      ["基本枠", r2(C.fw) + " × " + r2(C.fh) + " mm"],
+      ["コマ数", C.kind === "koma" ? countPanels(C) + "コマ(" + C.rows.length + "段)" : "4コマ × " + C.strips + "本"]
+    ];
+  }
+  function refresh() {
+    var C = conf(), W = C.w + C.bleed * 2, dpi = Math.max(10, Math.min(150, 560 / (W / IN)));
+    var r = render(C, dpi);
+    if (!r) return;
+    cv.width = r.width; cv.height = r.height; var cx = cv.getContext("2d"); cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(r, 0, 0); r.width = r.height = 0;
+    cv.setAttribute("aria-label", "コマ割りテンプレートの見本(" + C.sizeName + "・" + (C.kind === "koma" ? "段ごとのコマ数 " + C.rows.map(function (x) { return x.length; }).join("/") : "4コマ" + C.strips + "本") + ")");
+    var ul = $("spec"); ul.textContent = "";
+    specRows(C).forEach(function (row) { var li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("b"); s.textContent = row[0]; b.textContent = row[1]; li.appendChild(s); li.appendChild(b); ul.appendChild(li); });
+    var lines = C.fix.slice();
+    var small = panels(C).filter(function (p) { return !p.title; }).reduce(function (m, p) { return Math.min(m, p.w, p.h); }, Infinity);
+    if (small < 8) lines.push("いちばん小さいコマが" + r2(small) + "mmしかありません。比率やコマの数、すき間を見直してください");
+    var H = C.h + C.bleed * 2;
+    if (px(W, C.dpi) * px(H, C.dpi) > PX_CAP) {
+      var fit = Math.floor(Math.sqrt(PX_CAP / (W / IN * H / IN)));
+      lines.push("この大きさ(" + C.dpi + "dpi)は、この端末では保存できません。" + (IOS ? "iPhone・iPadでは" + fit + "dpiくらいまでです。パソコンで作ってください" : fit + "dpi以下に下げてください"));
+    }
+    var msg = lines.map(function (l) { return "・" + l + "。"; }).join("\n");
+    var note = $("komaNote");
+    if (note.textContent !== msg) note.textContent = msg;
+    note.classList.toggle("warn", !!lines.length);
+    $("inRows").setAttribute("aria-invalid", C.rowsBad ? "true" : "false");
+    if ($("inRowRatio")) $("inRowRatio").setAttribute("aria-invalid", C.rowBad ? "true" : "false");
+    var rowsNow = toHalf($("inRows").value).replace(/[／、,，\s]+/g, "/");
+    document.querySelectorAll(".presets .btn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-rows") === rowsNow ? "true" : "false"); });
+    $("creditNote").textContent = EDITION === "full" ? "" : "無料版は、画像の下の塗り足し(切り落とす部分)か、ページの下の余白に小さくツール名が入ります。";
+    setSt("outSt", "");
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(refresh, 150); }
+
+  var frameTouched = false;
+  ["inFW", "inFH"].forEach(function (id) { $(id).addEventListener("input", function () { frameTouched = true; }); });
+  function onSize() {
+    var s = SIZES[+$("inSize").value] || SIZES[0];
+    $("customSize").classList.toggle("hidden", !!s[1]);
+    if (s[1]) {
+      frameTouched = false; $("inFW").value = s[3]; $("inFH").value = s[4];
+      $("inStrips").value = String(s[5]);
+    } else if (!frameTouched) {
+      $("inFW").value = Math.round(num("inW", 148) * 0.8); $("inFH").value = Math.round(num("inH", 210) * 0.83);
+    }
+    refresh();
+  }
+  function onKind() {
+    var yon = radio("kind") === "yonkoma";
+    $("komaFields").classList.toggle("hidden", yon); $("yonFields").classList.toggle("hidden", !yon);
+    refresh();
+  }
+  $("inSize").addEventListener("change", onSize);
+  ["inW", "inH"].forEach(function (id) { $(id).addEventListener("input", function () { if (!frameTouched) { $("inFW").value = Math.round(num("inW", 148) * 0.8); $("inFH").value = Math.round(num("inH", 210) * 0.83); } later(); }); });
+  document.querySelectorAll('input[name="kind"]').forEach(function (e) { e.addEventListener("change", onKind); });
+  document.querySelectorAll('input[name="bind"]').forEach(function (e) { e.addEventListener("change", refresh); });
+  ["inFW", "inFH", "inRows", "inRowRatio", "inGX", "inGY", "inTitle", "inYGap", "inSGap"].forEach(function (id) { if ($(id)) $(id).addEventListener("input", later); });
+  ["inBleed", "inStrips", "inLine", "inColor", "inDpi", "inGuide", "inNum", "inClear"].forEach(function (id) { if ($(id)) $(id).addEventListener("change", refresh); });
+  document.querySelectorAll(".presets .btn").forEach(function (b) {
+    b.addEventListener("click", function () { $("inRows").value = b.getAttribute("data-rows"); if ($("inRowRatio")) $("inRowRatio").value = ""; refresh(); });
+  });
+
+  // ===== 保存 =====
+  function toBlob(c) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/png"); }); }
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) { var c = n; for (var j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+    return t;
+  })();
+  function crc32(bytes) { var c = 0xffffffff; for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  // PNGに解像度(pHYs)を書き込む。お絵かきアプリで開いたとき実寸になるように
+  function withPhys(buf, dpi) {
+    var src = new Uint8Array(buf), ppm = Math.round(dpi / 0.0254), chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+    dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+    var sdv = new DataView(src.buffer), pos = 8;
+    while (pos + 12 <= src.length) {
+      var len = sdv.getUint32(pos), type = String.fromCharCode(src[pos + 4], src[pos + 5], src[pos + 6], src[pos + 7]);
+      if (type === "pHYs") { var o1 = new Uint8Array(src.length - (len + 12) + 21); o1.set(src.subarray(0, pos), 0); o1.set(chunk, pos); o1.set(src.subarray(pos + len + 12), pos + 21); return o1; }
+      if (type === "IDAT" || type === "IEND") break;
+      pos += len + 12;
+    }
+    var at = 33, out = new Uint8Array(src.length + 21);
+    out.set(src.subarray(0, at), 0); out.set(chunk, at); out.set(src.subarray(at), at + 21);
+    return out;
+  }
+  function safeName(s) { return String(s).replace(/[\/\\:*?"<>|()（）\s]/g, ""); }
+  var busy = false;
+  // make(C)→canvas、wMm/hMm=画像の大きさ
+  function saveImage(stId, wMm, hMm, dpi, make, name, done) {
+    if (busy) return; busy = true;
+    var w = px(wMm, dpi), h = px(hMm, dpi);
+    if (w > 32000 || h > 32000 || w * h > PX_CAP) {
+      var fit = Math.floor(Math.sqrt(PX_CAP / (wMm / IN * hMm / IN)));
+      setSt(stId, "画像が大きすぎて、この端末では作れません(" + w.toLocaleString() + "×" + h.toLocaleString() + "px)。" + (IOS ? "iPhone・iPadでは" + fit + "dpiくらいまでです。パソコンで作ってください。" : fit + "dpi以下に下げてください。"), true); busy = false; return;
+    }
+    setSt(stId, "画像を作っています…");
+    setTimeout(function () {
+      var c = null;
+      Promise.resolve().then(function () { c = make(); return c ? toBlob(c) : null; }).then(function (b) {
+        if (c) c.width = c.height = 0;
+        if (!b) throw new Error("blob");
+        return b.arrayBuffer();
+      }).then(function (buf) {
+        download(new Blob([withPhys(buf, dpi)], { type: "image/png" }), name);
+        setSt(stId, "保存しました(" + w.toLocaleString() + "×" + h.toLocaleString() + "px・" + dpi + "dpi)。iPhoneでは「ファイル」に入ることがあります。");
+        if (done) done();
+      }).catch(function () { if (c) c.width = c.height = 0; setSt(stId, "画像を作れませんでした。解像度を下げてもう一度お試しください。", true); }).then(function () { busy = false; });
+    }, 30);
+  }
+  $("saveBtn").addEventListener("click", function () {
+    var C = conf(), shape = C.kind === "koma" ? C.rows.map(function (x) { return x.length; }).join("-") : "4koma" + C.strips;
+    saveImage("outSt", C.w + C.bleed * 2, C.h + C.bleed * 2, C.dpi, function () { return render(C, C.dpi); },
+      "コマ割り_" + safeName(C.sizeName) + "_" + shape + "_" + C.dpi + "dpi.png",
+      function () { track("koma_save", { kind: C.kind, panels: countPanels(C), dpi: C.dpi }); });
+  });
+
+  
+
+  if (EDITION === "full") { $("pro-section").classList.add("hidden"); $("freeLimit").classList.add("hidden"); }
+  if (EDITION !== "full") {
+    $("privacyNote").innerHTML = '入力した内容はどこにも送信されません(すべてこのブラウザの中で処理します)。このページでは利用状況の把握のためにアクセス解析(Google Analytics)を使っています(入力した内容は含みません)。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用について</a>';
+  }
+  if (IOS) $("inDpi").value = "350";
+  onSize(); onKind();
+})();
+</script>
+<!--UPSELL_JS_START-->
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  if (q.get("obs") === "1" || document.documentElement.classList.contains("obs")) return;
+  // 小さな案内(トースト)は、買い切り版がパソコン向けなので、マウス操作の広い画面でだけ出す
+  var pc = !!(window.matchMedia && matchMedia("(pointer:fine) and (min-width:720px)").matches);
+  var buy = document.getElementById("buyLink");
+  var pro = document.getElementById("pro-section");
+  if (!buy || !pro) return;
+  var FEATS = [], CALM = false;
+  var path = location.pathname.replace(/index\.html$/, "");
+  var KEY_CLOSED = "upsell_closed_until:" + path, KEY_SHOWN = "upsell_shown:" + path;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function gtagEv(name, p) { if (!window.dataLayer) return; (function () { window.dataLayer.push(arguments); })("event", name, p || {}); }
+
+  var shown = false;
+  function blocked() {
+    if (shown || sess(KEY_SHOWN) === "1") return true;
+    var until = Number(store(KEY_CLOSED) || 0);
+    return until && Date.now() < until;
+  }
+  function feats() {
+    if (FEATS.length) return FEATS;
+    var out = [];
+    var lis = pro.querySelectorAll(".feat-list li");
+    for (var i = 0; i < lis.length && out.length < 3; i++) {
+      var all = lis[i].textContent.replace(/\s+/g, " ").trim();
+      if (/スマホ|HTMLファイル|パソコンで使う/.test(all)) continue;
+      var st = lis[i].querySelectorAll("strong");
+      var t = st.length === 1 ? st[0].textContent : all.split(/[::。]/)[0];
+      t = t.replace(/[((][^()()]*[))]/g, "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  // 「〜してください」「できません」など、失敗の表示が出ていたら案内しない
+  function failed() {
+    var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
+    for (var i = 0; i < els.length; i++) {
+      if (pro.contains(els[i]) || !els[i].offsetParent) continue;
+      if (/ください|できません|できませんでした|失敗|ありません|エラー/.test(els[i].textContent)) return true;
+    }
+    return false;
+  }
+  function proVisible() {
+    var r = pro.getBoundingClientRect();
+    return r.top < innerHeight && r.bottom > 0;
+  }
+  function show(trigger) {
+    if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
+    var list = feats();
+    if (!list.length) return;
+    shown = true;
+    sess(KEY_SHOWN, "1");
+    var box = document.createElement("aside");
+    box.className = "upsell-toast" + (CALM ? " upsell-calm" : "");
+    box.setAttribute("aria-label", "買い切り版のご案内");
+    box.setAttribute("aria-live", "polite");
+    document.body.appendChild(box);
+    var p = document.createElement("p");
+    p.textContent = trigger === "limit" && CALM ? "件数が多いときは、パソコン用の買い切り版(¥100・税込)で続けられます:"
+      : trigger === "limit"
+      ? "この先は買い切り版の機能です。パソコン用の買い切り版(¥100・税込)なら:"
+      : CALM ? "件数が多いときや、香典返しの準備をまとめたいときのために、パソコン用の買い切り版(¥100・税込)もあります:" : "うまくできましたか? パソコン用の買い切り版(¥100・税込)なら、さらに:";
+    var ul = document.createElement("ul");
+    list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var a = document.createElement("a");
+    a.className = "upsell-go";
+    a.id = "upsellToastLink";
+    a.href = buy.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "BOOTHで見る(新しいタブ)";
+    var bg = getComputedStyle(buy).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) a.style.background = bg;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "upsell-x";
+    x.setAttribute("aria-label", "この案内を閉じる");
+    x.textContent = "×";
+    function close(remember) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_CLOSED, String(Date.now() + 7 * 864e5));
+    }
+    // Escはページ側の操作(選択解除など)にも使われるので、案内の中にフォーカスがある時だけ閉じる
+    function onKey(e) { if (e.key === "Escape" && box.contains(document.activeElement)) close(true); }
+    x.addEventListener("click", function () { close(true); });
+    a.addEventListener("click", function () { setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("keydown", onKey);
+    setTimeout(function () {
+      var note = document.createElement("small");
+      note.className = "upsell-note";
+      note.textContent = "スマホではファイルを開けない機種があります";
+      box.appendChild(x); box.appendChild(p); box.appendChild(ul); box.appendChild(a); box.appendChild(note);
+    }, 50);
+    gtagEv("upsell_show", { trigger: trigger });
+  }
+
+  // 保存・コピー・印刷・書き出しを押した直後(結果を受け取れたタイミング)
+  var OK = /保存|コピー|印刷|書き出|ダウンロード|共有|PDF/;
+  var NG = /読み込|リセット|消|削除|このブラウザに保存|確認|イメージを見る|戻/;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a[download], input[type=button], input[type=submit]") : null;
+    if (!el || el.closest("#pro-section, .upsell-toast, #anshin")) return;
+    var label = (el.textContent || el.value || "").replace(/\s+/g, " ");
+    if (!OK.test(label) || NG.test(label)) return;
+    setTimeout(function () { show("action"); }, 1500);
+  }, true);
+
+  // 無料版の上限まわり
+  // (1) ページが出す「買い切り版」の一文に、購入欄へのリンクを足す(スマホでも)。🔒のタブは薄く表示されているので入れない
+  // (2) 案内(パソコンのみ)は、はっきりした合図のときだけ出す: 🔒のクリック・買い切り版にふれたalert・
+  //     初めて出た「〜まで/のみ/以降/入っていません」の上限の一文(計算のたびに出る誘導文や、同じ文の描き直しでは出さない)
+  var SKIP = "#pro-section, .upsell-toast, .upsell-top, #anshin, a, button, label, select, option, h1, h2, h3, .badge, header, footer, nav, textarea, pre, code, [contenteditable], svg";
+  var LIMIT = /まで|のみ|以降|入っていません/;
+  var seenText = {}, ready = false;
+  function goPro(e) {
+    if (e) e.preventDefault();
+    pro.setAttribute("tabindex", "-1");
+    pro.scrollIntoView({ behavior: "smooth", block: "start" });
+    pro.focus({ preventScroll: true });
+  }
+  function linkify(root, deep) {
+    var limitHit = false;
+    var els = root.matches("p, div, span, li") ? [root] : [];
+    if (deep) els = els.concat([].slice.call(root.querySelectorAll("p, div, span, li")));
+    els.forEach(function (el) {
+      if (el.closest(SKIP) || el.closest('[role="radio"], [role="option"], [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])') || el.querySelector("a, button, p, div, li, input, label")) return;
+      // 選択肢の「○○(買い切り版)」ではなく、文として買い切り版にふれている要素だけ
+      var own = "";
+      for (var n = el.firstChild; n; n = n.nodeType === 1 && n.className === "upsell-inline" ? null : n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+      own = own.trim();
+      if (own.indexOf("買い切り版") < 0 || /[((]買い切り版[))]$/.test(own) || /^🔒/.test(own)) return;
+      var key = own.replace(/\d+/g, "#");
+      if (ready && !seenText[key] && LIMIT.test(own) && !el.closest(".teaser, #teaser, [id$=teaser], #tz")) limitHit = true;
+      seenText[key] = 1;
+      if (el.querySelector(".upsell-inline")) return;
+      var a = document.createElement("a");
+      a.className = "upsell-inline";
+      a.href = "#pro-section";
+      a.setAttribute("aria-label", "くわしく:買い切り版の説明へ移動");
+      a.textContent = "くわしく";
+      var ar = document.createElement("span");
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = " ↓";
+      a.appendChild(ar);
+      a.addEventListener("click", goPro);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(a);
+    });
+    return limitHit;
+  }
+  linkify(document.body, true);
+  setTimeout(function () { ready = true; }, 1500);
+  var topLink = document.querySelector("#upsellTop a");
+  if (topLink) topLink.addEventListener("click", goPro);
+  new MutationObserver(function (ms) {
+    // 変わったところだけを調べる(足された要素はその中も、文字の変更は親要素だけ)
+    var hit = false, done = new Set();
+    function check(t, deep) {
+      if (!t || t.nodeType !== 1 || done.has(t) || t.closest(".upsell-toast")) return;
+      done.add(t);
+      if (linkify(t, deep)) hit = true;
+    }
+    ms.forEach(function (m) {
+      if (m.type === "characterData") { check(m.target.parentNode, false); return; }
+      check(m.target, false);
+      for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].nodeType === 1) check(m.addedNodes[i], true);
+    });
+    if (hit) setTimeout(function () { show("limit"); }, 800);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, div, span, li") : null;
+    var first = el && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+    if (!/^\s*🔒/.test(first) || e.target.closest("#pro-section")) return;
+    if (pc) setTimeout(function () { show("limit"); }, 300); else goPro();
+  }, true);
+  var origAlert = window.alert;
+  window.alert = function (msg) {
+    var r = origAlert.apply(window, arguments);
+    if (/買い切り版/.test(String(msg))) setTimeout(function () { show("limit"); }, 300);
+    return r;
+  };
+})();
+</script>
+<!--UPSELL_JS_END-->
+</body>
+</html>
